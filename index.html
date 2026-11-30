@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pradhara Kotambage — Sri Lankan legal knowledge and dispute resolution information explained clearly for real life.">
+  <meta name="description" content="Explore Sri Lankan legal guides in English and Sinhala, law in practice, and educational resources on mediation and dispute resolution.">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="https://pradharakotambage.com/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pradhara Kotambage">
   <meta property="og:title" content="Pradhara Kotambage | Legal Knowledge &amp; Dispute Resolution">
-  <meta property="og:description" content="Pradhara Kotambage — Sri Lankan legal knowledge and dispute resolution information explained clearly for real life.">
+  <meta property="og:description" content="Explore Sri Lankan legal guides in English and Sinhala, law in practice, and educational resources on mediation and dispute resolution.">
   <meta property="og:url" content="https://pradharakotambage.com/">
   <meta property="og:image" content="https://pradharakotambage.com/assets/images/social-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
   <meta property="og:locale:alternate" content="si_LK">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pradhara Kotambage | Legal Knowledge &amp; Dispute Resolution">
-  <meta name="twitter:description" content="Pradhara Kotambage — Sri Lankan legal knowledge and dispute resolution information explained clearly for real life.">
+  <meta name="twitter:description" content="Explore Sri Lankan legal guides in English and Sinhala, law in practice, and educational resources on mediation and dispute resolution.">
   <meta name="twitter:image" content="https://pradharakotambage.com/assets/images/social-preview.jpg">
   <link rel="canonical" href="https://pradharakotambage.com/">
   <title>Pradhara Kotambage | Legal Knowledge & Dispute Resolution</title>
@@ -46,6 +46,13 @@
       .hero-visual { min-height: 310px; background-position: 65% center; }
       .hero-motto { right: 14px; top: 14px; }
     }
+    .feature-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .mediation-panel {background:linear-gradient(135deg,#efe3c5,#faf4e5);border-color:#e3d4ad;}
+    .mediation-panel::before {background:var(--gold);}
+    .mediation-panel::after {background:#c49a52;}
+    .mediation-panel .eyebrow {color:#795b2d;}
+    .home-guide-art {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:5px;margin-bottom:16px;}
+    @media(max-width:760px){.feature-grid {grid-template-columns:1fr;}}
   </style>
   <script type="application/ld+json">
 {
@@ -99,6 +106,7 @@
         <a href="legal-guides/">Legal Guides</a>
         <a href="law-in-practice/">Law in Practice <span lang="si">| නීතිය ප්‍රායෝගිකව</span></a>
         <a href="dispute-resolution/">Dispute Resolution</a>
+        <a href="mediation/">Mediation</a>
         <a href="legal-resources/">Legal Resources</a>
         <a href="contact/">Contact</a>
       </nav>
@@ -109,10 +117,10 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Sri Lankan law</p>
-          <h1>Explained for real life.</h1>
-          <p class="hero-lead">Legal problems rarely arrive in neat legal categories. They arrive as letters, unpaid money, workplace problems, family difficulties, land issues and everyday disputes.</p>
-          <p>This website provides clear, practical legal information to help readers understand how Sri Lankan law applies to real-life situations, what options may be available and what usually happens next.</p>
+          <p class="eyebrow">Legal knowledge &amp; dispute resolution</p>
+          <h1>Clear law. Informed choices. Constructive resolution.</h1>
+          <p class="hero-lead">A platform for accessible legal knowledge and information about civil and commercial mediation in Sri Lanka.</p>
+          <p>Understand your legal options, explore practical guides and learn about constructive approaches to resolving disputes.</p>
           <a class="primary-link" href="legal-guides/">Browse Legal Guides <span aria-hidden="true">→</span></a>
         </div>
 
@@ -134,71 +142,12 @@
       </div>
     </section>
 
-    <section class="section question-section">
-      <div class="container">
-        <div class="section-heading-row">
-          <div>
-            <p class="eyebrow">Start with your question</p>
-            <h2>Common legal questions</h2>
-          </div>
-          <a class="text-link" href="legal-guides/">View all legal guides →</a>
-        </div>
-
-        <div class="card-grid">
-          <article class="guide-card">
-            <div class="card-icon" aria-hidden="true">₨</div>
-            <h3>Someone owes you money?</h3>
-            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>කෙනෙක් ඔබට මුදල් ගෙවන්න තියෙනවා නම්: ශ්‍රී ලංකාවේ ඔබට තිබෙන නීතිමය විකල්ප මොනවාද?</strong></p>
-            <p>Understand the main legal options commonly available in Sri Lanka.</p>
-            <a href="legal-guides/someone-owes-you-money/">Read guide →</a>
-            <a class="guide-card-si-link" lang="si" href="si/legal-guides/someone-owes-you-money/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
-          </article>
-
-          <article class="guide-card">
-            <div class="card-icon" aria-hidden="true">§</div>
-            <h3>What happens after a civil case is filed?</h3>
-            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>ශ්‍රී ලංකාවේ සිවිල් නඩුවක් ගොනු කළාට පස්සේ ඇත්තටම මොකද වෙන්නේ?</strong></p>
-            <p>A plain-language overview of the process and what usually happens next.</p>
-            <a href="legal-guides/what-happens-after-civil-case-filed/">Read guide →</a>
-            <a class="guide-card-si-link" lang="si" href="si/legal-guides/what-happens-after-civil-case-filed/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
-          </article>
-
-          <article class="guide-card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 20l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/><path d="M12 7.5v6m-3-3h6"/></svg></div>
-            <h3>Can Both Spouses Agree to Divorce in Sri Lanka?</h3>
-            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>දෙදෙනාම එකඟ වුවහොත් ශ්‍රී ලංකාවේ දික්කසාදයක් ලබාගත හැකිද?</strong></p>
-            <p>Understand mutual consent, uncontested divorce and why a legally recognised ground must still be established.</p>
-            <a href="legal-guides/mutual-consent-divorce-sri-lanka/">Read guide →</a>
-            <a class="guide-card-si-link" lang="si" href="si/legal-guides/mutual-consent-divorce-sri-lanka/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
-          </article>
-
-          <article class="guide-card">
-            <div class="card-icon" aria-hidden="true">◎</div>
-            <h3>What Can You Do If Your Employer Terminates You Unfairly or Without Proper Procedure?</h3>
-            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>ඔබගේ සේවායෝජකයා අසාධාරණ ලෙස හෝ නිසි ක්‍රියාපටිපාටියක් නොමැතිව ඔබගේ සේවය අවසන් කළා නම් ඔබට කළ හැක්කේ මොනවාද?</strong></p>
-            <p>A practical guide to the legal questions, procedures and possible remedies that may arise when employment is terminated unfairly or without proper procedure.</p>
-            <a href="legal-guides/unfair-termination-proper-procedure/">Read guide →</a>
-            <a class="guide-card-si-link" lang="si" href="si/legal-guides/unfair-termination-proper-procedure/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
-          </article>
-
-          <article class="guide-card">
-            <div class="card-icon" aria-hidden="true">✉</div>
-            <h3>Received a Letter of Demand?</h3>
-            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>Letter of Demand එකක් ලැබුණාම මොකක්ද කරන්න ඕන?</strong></p>
-            <p>Understand the claim, preserve the relevant documents and decide what to do next.</p>
-            <a href="legal-guides/what-to-do-after-receiving-letter-of-demand/">Read guide →</a>
-            <a class="guide-card-si-link" lang="si" href="si/legal-guides/what-to-do-after-receiving-letter-of-demand/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="section feature-section">
       <div class="container">
         <div class="section-heading-row pathway-heading">
           <div>
             <p class="eyebrow">Explore the website</p>
-            <h2>Three ways to explore</h2>
+            <h2>Four ways to explore</h2>
           </div>
         </div>
 
@@ -223,6 +172,71 @@
             <p>Explore negotiation, settlement, mediation, arbitration and the ways disputes can be approached and resolved.</p>
             <a class="text-link" href="dispute-resolution/">Explore Dispute Resolution →</a>
             <a class="text-link" href="si/dispute-resolution/" lang="si" style="display:block;margin-top:10px;">ආරවුල් නිරාකරණය – සිංහල ලිපි →</a>
+          </article>
+          <article class="feature-panel mediation-panel">
+            <p class="eyebrow">Professional mediation</p>
+            <h2>Mediation</h2>
+            <p>This section is under construction.</p>
+            <a class="text-link" href="mediation/">Mediation information →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section question-section">
+      <div class="container">
+        <div class="section-heading-row">
+          <div>
+            <p class="eyebrow">Start with your question</p>
+            <h2>Common legal questions</h2>
+          </div>
+          <a class="text-link" href="legal-guides/">View all legal guides →</a>
+        </div>
+
+        <div class="card-grid">
+          <article class="guide-card">
+            <img class="home-guide-art" src="/assets/images/articles/someone-owes-you-money-640.webp" alt="People discussing an unpaid debt" width="640" height="360" loading="lazy" decoding="async">
+            <h3>Someone owes you money?</h3>
+            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>කෙනෙක් ඔබට මුදල් ගෙවන්න තියෙනවා නම්: ශ්‍රී ලංකාවේ ඔබට තිබෙන නීතිමය විකල්ප මොනවාද?</strong></p>
+            <p>Understand the main legal options commonly available in Sri Lanka.</p>
+            <a href="legal-guides/someone-owes-you-money/">Read guide →</a>
+            <a class="guide-card-si-link" lang="si" href="si/legal-guides/someone-owes-you-money/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
+          </article>
+
+          <article class="guide-card">
+            <img class="home-guide-art" src="/assets/images/articles/civil-case-filed-640.webp" alt="Court files and a Sri Lankan courtroom" width="640" height="360" loading="lazy" decoding="async">
+            <h3>What happens after a civil case is filed?</h3>
+            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>ශ්‍රී ලංකාවේ සිවිල් නඩුවක් ගොනු කළාට පස්සේ ඇත්තටම මොකද වෙන්නේ?</strong></p>
+            <p>A plain-language overview of the process and what usually happens next.</p>
+            <a href="legal-guides/what-happens-after-civil-case-filed/">Read guide →</a>
+            <a class="guide-card-si-link" lang="si" href="si/legal-guides/what-happens-after-civil-case-filed/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
+          </article>
+
+          <article class="guide-card">
+            <img class="home-guide-art" src="/assets/images/articles/mutual-consent-divorce-640.webp" alt="Wedding rings beside a divided house" width="640" height="360" loading="lazy" decoding="async">
+            <h3>Can Both Spouses Agree to Divorce in Sri Lanka?</h3>
+            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>දෙදෙනාම එකඟ වුවහොත් ශ්‍රී ලංකාවේ දික්කසාදයක් ලබාගත හැකිද?</strong></p>
+            <p>Understand mutual consent, uncontested divorce and why a legally recognised ground must still be established.</p>
+            <a href="legal-guides/mutual-consent-divorce-sri-lanka/">Read guide →</a>
+            <a class="guide-card-si-link" lang="si" href="si/legal-guides/mutual-consent-divorce-sri-lanka/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
+          </article>
+
+          <article class="guide-card">
+            <img class="home-guide-art" src="/assets/images/articles/unfair-termination-640.webp" alt="Termination letter and employment documents" width="640" height="360" loading="lazy" decoding="async">
+            <h3>What Can You Do If Your Employer Terminates You Unfairly or Without Proper Procedure?</h3>
+            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>ඔබගේ සේවායෝජකයා අසාධාරණ ලෙස හෝ නිසි ක්‍රියාපටිපාටියක් නොමැතිව ඔබගේ සේවය අවසන් කළා නම් ඔබට කළ හැක්කේ මොනවාද?</strong></p>
+            <p>A practical guide to the legal questions, procedures and possible remedies that may arise when employment is terminated unfairly or without proper procedure.</p>
+            <a href="legal-guides/unfair-termination-proper-procedure/">Read guide →</a>
+            <a class="guide-card-si-link" lang="si" href="si/legal-guides/unfair-termination-proper-procedure/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
+          </article>
+
+          <article class="guide-card">
+            <img class="home-guide-art" src="/assets/images/articles/receiving-letter-of-demand-640.webp" alt="A person reviewing a legal letter" width="640" height="360" loading="lazy" decoding="async">
+            <h3>Received a Letter of Demand?</h3>
+            <p class="guide-card-si" lang="si" style="margin-top:10px;margin-bottom:10px;"><strong>Letter of Demand එකක් ලැබුණාම මොකක්ද කරන්න ඕන?</strong></p>
+            <p>Understand the claim, preserve the relevant documents and decide what to do next.</p>
+            <a href="legal-guides/what-to-do-after-receiving-letter-of-demand/">Read guide →</a>
+            <a class="guide-card-si-link" lang="si" href="si/legal-guides/what-to-do-after-receiving-letter-of-demand/" style="display:block;margin-top:7px;">සිංහලෙන් කියවන්න →</a>
           </article>
         </div>
       </div>
