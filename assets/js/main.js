@@ -171,7 +171,14 @@ if (siteNav && menuToggle) {
     });
 
     // Six primary items, including a dedicated Law in Practice tab, plus search.
-    siteNav.replaceChildren(home, about, guidesMenu, lawInPractice, disputeMenu, contact, searchControl);
+    const mediation = document.createElement('a');
+    mediation.href = '/mediation/';
+    mediation.textContent = isSinhala ? 'සමථකරණය' : 'Mediation';
+    if (currentPath.startsWith('/mediation/')) {
+      mediation.classList.add('active');
+      mediation.setAttribute('aria-current', 'page');
+    }
+    siteNav.replaceChildren(home, about, guidesMenu, lawInPractice, disputeMenu, mediation, contact, searchControl);
     siteNav.classList.add('nav-enhanced');
     menuToggle.classList.add('nav-toggle-enhanced');
     const mobileMenu = window.matchMedia('(max-width: 1100px)');
