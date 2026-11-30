@@ -178,7 +178,8 @@ if (siteNav && menuToggle) {
       mediation.classList.add('active');
       mediation.setAttribute('aria-current', 'page');
     }
-    siteNav.replaceChildren(home, about, guidesMenu, lawInPractice, disputeMenu, mediation, contact, searchControl);
+    about.classList.add('nav-support-start');
+    siteNav.replaceChildren(home, guidesMenu, lawInPractice, disputeMenu, mediation, about, contact, searchControl);
     siteNav.classList.add('nav-enhanced');
     menuToggle.classList.add('nav-toggle-enhanced');
     const mobileMenu = window.matchMedia('(max-width: 1100px)');
