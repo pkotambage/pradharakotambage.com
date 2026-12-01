@@ -1,0 +1,2 @@
+# Public PDF documents
+Only the eight approved public documents belong in this folder. Upload the PDF pack files using their exact filenames. No participant-only or internal documents. Download buttons appear only when the corresponding PDF is available.
