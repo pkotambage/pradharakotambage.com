@@ -1,0 +1,59 @@
+name: Optimize approved mediation illustrations
+on:
+  push:
+    branches: ['audit/2026-12-03-final-site-review']
+    paths: ['.github/workflows/optimize-mediation-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    if: github.ref == 'refs/heads/audit/2026-12-03-final-site-review'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - name: Generate optimized copies without changing approved originals
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import re
+          assets = Path('mediation/assets')
+          names = ['commercial-business-disputes','corporate-partnership-disputes','property-civil-disputes','cross-border-commercial-disputes','workplace-organisational-disputes','other-civil-disputes']
+          total_before = total_after = 0
+          for name in names:
+              source = assets / (name + '.png')
+              total_before += source.stat().st_size
+              with Image.open(source) as im:
+                  im = im.convert('RGB')
+                  im.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+                  dest = assets / (name + '-optimized.webp')
+                  im.save(dest, 'WEBP', quality=85, method=6)
+                  with Image.open(dest) as check:
+                      assert check.size == im.size
+                      check.verify()
+                  total_after += dest.stat().st_size
+                  print(name, source.stat().st_size, dest.stat().st_size)
+          assert total_after < total_before * .3
+          for page in [Path('mediation/index.html'), Path('si/mediation/index.html')]:
+              html = page.read_text(encoding='utf-8')
+              for name in names:
+                  html, hits = re.subn(r'(/mediation/assets/)' + re.escape(name) + r'\.png(?:\?[^"]*)?(?=")', r'\g<1>' + name + '-optimized.webp', html)
+                  assert hits == 1, (page, name, hits)
+              page.write_text(html, encoding='utf-8')
+          print('Total original bytes:', total_before, 'optimized bytes:', total_after)
+          PY
+      - name: Validate generated site
+        run: python scripts/validate-site.py
+      - name: Save optimized images and references on audit branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add mediation/assets/*-optimized.webp mediation/index.html si/mediation/index.html
+          git commit -m 'Audit: optimize six approved mediation illustrations'
+          git push origin HEAD:refs/heads/audit/2026-12-03-final-site-review
