@@ -8,7 +8,7 @@ test('compact desktop navigation, dropdowns, search and keyboard dismissal', asy
 
   const nav = page.locator('.site-nav.nav-enhanced');
   await expect(nav).toBeVisible();
-  await expect(nav.locator(':scope > *')).toHaveCount(7);
+  await expect(nav.locator(':scope > *')).toHaveCount(8);
   await expect(nav.locator('a.nav-law-in-practice')).toBeVisible();
   await expect(nav.locator('a.nav-law-in-practice')).toHaveAttribute('href', 'law-in-practice/');
   await expect(nav.getByRole('link', { name: 'Legal Guides', exact: true })).toHaveCount(0);
