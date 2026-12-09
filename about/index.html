@@ -75,8 +75,8 @@
 <div class="container about-language" role="group" aria-label="Language / භාෂාව"><button type="button" data-about-lang="en" aria-pressed="true">English</button><button type="button" data-about-lang="si" aria-pressed="false" lang="si">සිංහල</button></div>
 <section class="about-hero"><div class="container about-hero-inner">
 <div>
-<div data-about-copy="en" lang="en"><p class="eyebrow">About</p><h1>Pradhara Kotambage</h1><p class="lead"><strong>Attorney-at-Law | Sri Lanka</strong></p><p><strong>IMC Certified Professional Mediator</strong></p><p>Civil and commercial litigation, legal knowledge and constructive dispute resolution.</p></div>
-<div data-about-copy="si" lang="si" hidden><p class="eyebrow">මා පිළිබඳව</p><h1>ප්‍රධාර කොටඹගේ</h1><p class="lead"><strong>නීතිඥ | ශ්‍රී ලංකාව</strong></p><p><strong>IMC සහතිකලත් වෘත්තීය සමථකරු</strong></p><p>සිවිල් හා වාණිජ නඩු කටයුතු, නීති දැනුම සහ ඵලදායී ආරවුල් විසඳීම.</p></div>
+<p class="eyebrow" data-about-copy="en" lang="en">About</p><p class="eyebrow" data-about-copy="si" lang="si" hidden>මා පිළිබඳව</p><h1 id="about-name">Pradhara Kotambage</h1><div data-about-copy="en" lang="en"><p class="lead"><strong>Attorney-at-Law | Sri Lanka</strong></p><p><strong>IMC Certified Professional Mediator</strong></p><p>Civil and commercial litigation, legal knowledge and constructive dispute resolution.</p></div>
+<div data-about-copy="si" lang="si" hidden><p class="lead"><strong>නීතිඥ | ශ්‍රී ලංකාව</strong></p><p><strong>IMC සහතිකලත් වෘත්තීය සමථකරු</strong></p><p>සිවිල් හා වාණිජ නඩු කටයුතු, නීති දැනුම සහ ඵලදායී ආරවුල් විසඳීම.</p></div>
 </div><figure class="about-portrait"><img class="professional-portrait" src="/assets/images/Pradhara_Kotambage_Profile.webp" width="2048" height="1365" alt="Pradhara Kotambage" decoding="async" fetchpriority="high"></figure>
 </div></section>
 <section class="about-body"><div class="container"><article class="about-prose" data-about-copy="en" lang="en">
@@ -92,7 +92,7 @@
 </article></div></section>
 </main>
 <script>
-(function(){const buttons=document.querySelectorAll('[data-about-lang]');const copies=document.querySelectorAll('[data-about-copy]');function select(lang){copies.forEach(el=>{el.hidden=el.dataset.aboutCopy!==lang});buttons.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.aboutLang===lang)));}buttons.forEach(el=>el.addEventListener('click',()=>select(el.dataset.aboutLang)));})();
+(function(){const buttons=document.querySelectorAll('[data-about-lang]');const copies=document.querySelectorAll('[data-about-copy]');function select(lang){const name=document.getElementById("about-name");name.textContent=lang==="si"?"ප්‍රධාර කොටඹගේ":"Pradhara Kotambage";name.lang=lang;copies.forEach(el=>{el.hidden=el.dataset.aboutCopy!==lang});buttons.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.aboutLang===lang)));}buttons.forEach(el=>el.addEventListener('click',()=>select(el.dataset.aboutLang)));})();
 </script>
 
   <footer class="site-footer">
