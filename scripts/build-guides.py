@@ -118,7 +118,8 @@ def card(g, context):
         d = date.fromisoformat(g['published'])
         published = f'<p class="guide-published">Published <time datetime="{d.isoformat()}">{d.day} {d.strftime("%B %Y")}</time></p>'
     cls = 'library-guide illustrated-guide' if illustrated else 'library-guide'
-    return f'<article class="{cls}" data-search="{search}">{art}<div class="guide-copy"><h3><a href="{url}">{escape(g["title"])}</a></h3>{si}<p>{escape(description)}</p>{published}<div class="language-links">{languages}</div></div></article>'
+    heading = 'h2' if context == 'directory' or (context == 'topic' and g['category'] == 'family-personal-law') else 'h3'
+    return f'<article class="{cls}" data-search="{search}">{art}<div class="guide-copy"><{heading}><a href="{url}">{escape(g["title"])}</a></{heading}>{si}<p>{escape(description)}</p>{published}<div class="language-links">{languages}</div></div></article>'
 
 
 def build_outputs(root):
@@ -131,14 +132,18 @@ def build_outputs(root):
             'CANONICAL': BASE + route, 'BODY': body,
             'EXTRA_SCRIPTS': '<script src="/assets/js/article-search.js" defer></script>' if directory else '',
         })
+        if directory or route == '/legal-guides/topics/family-personal-law/':
+            path = route.strip('/') + '/index.html'
+            outputs[path] = outputs[path].replace('.library-guide h3', '.library-guide h2')
     recent = sorted(guides, key=lambda g: g['published'], reverse=True)[:data['recent_limit']]
     values = {'RECENT_CARDS': ''.join(card(g, 'recent') for g in recent)}
     for c in categories:
         count = sum(g['category'] == c['id'] for g in guides)
         values['COUNT_' + c['id']] = f'{count} published {"guide" if count == 1 else "guides"}'
-    page('/legal-guides/', 'Legal Guides | Pradhara Kotambage', 'Browse Sri Lankan legal guides by topic, in English and Sinhala.', render(root, 'guides-landing.html.tpl', values))
+    page('/legal-guides/', 'Legal Guides | Pradhara Kotambage', 'Browse practical Sri Lankan legal guides in English and Sinhala on civil litigation, property, employment, family law, inheritance and disputes.', render(root, 'guides-landing.html.tpl', values))
     body = render(root, 'guides-directory.html.tpl', {'ALL_CARDS': ''.join(card(g, 'directory') for g in guides), 'ARTICLE_COUNT': len(guides)})
-    page('/legal-guides/all/', 'All Legal Guides | Pradhara Kotambage', 'Search all published Sri Lankan legal guides in English and Sinhala.', body, True)
+    page('/legal-guides/all/', 'All Legal Guides | Pradhara Kotambage', 'Search Sri Lankan legal guides in English and Sinhala by topic, article title or keyword, with links to available language editions.', body, True)
+    topic_intros = {"employment-labour":"<p class=\"library-intro\">Employment and labour law in Sri Lanka: termination, workplace rights and Labour Tribunal proceedings.</p><div class=\"library-intro\"><p>When employment ends unexpectedly, the reasons for termination, the process followed and the available records can all matter. The guides below explain what to consider after an allegedly unfair termination and the difference between reinstatement and compensation.</p><p>Keep appointment letters, payslips, correspondence and any termination notice. The appropriate procedure and applicable time limits depend on the circumstances, so seek timely independent legal advice where necessary. Both guides are available in English and Sinhala.</p><p lang=\"si\">සේවය අවසන් කිරීම, කම්කරු විනිශ්චය සභා ක්‍රියාපටිපාටිය, නැවත සේවයේ පිහිටුවීම සහ වන්දි පිළිබඳ පහත මාර්ගෝපදේශ සිංහලෙන් සහ ඉංග්‍රීසියෙන් කියවිය හැකිය. අදාළ ලියකියවිලි සුරක්ෂිතව තබා ගැනීම සහ නියමිත කාලසීමා පිළිබඳව සැලකිලිමත් වීම වැදගත් වේ.</p></div>","land-property":"<p class=\"library-intro\">Land and property law in Sri Lanka: ownership, agreements and land disputes.</p><div class=\"library-intro\"><p>Property transactions and disputes often raise questions about title, the documents supporting ownership and the legal effect of promises or agreements. The guide below explains why relying on oral promises or informal documents can create difficulties when land is involved.</p><p>Before making a property-related decision, identify the land concerned and preserve relevant deeds, plans, payment records and communications. If ownership or an agreement is disputed, the appropriate steps depend on the facts and applicable law. For questions about inherited property, see the <a href=\"/legal-guides/topics/inheritance-succession/\">Inheritance &amp; Succession guides</a>.</p><p lang=\"si\">ඉඩම් හා දේපළ සම්බන්ධ වාචික පොරොන්දු සහ ගිවිසුම්වල අවදානම් පිළිබඳ පහත මාර්ගෝපදේශය සිංහලෙන් සහ ඉංග්‍රීසියෙන් කියවිය හැකිය. අදාළ ඔප්පු, පිඹුරුපත් සහ අනෙකුත් ලියකියවිලි සුරක්ෂිතව තබා ගැනීම වැදගත් වේ.</p></div>"}
     for c in categories:
         group = sorted((g for g in guides if g['category'] == c['id']), key=lambda g: g['topic_order'])
         cards = ''.join(card(g, 'topic') for g in group) or '<p>Guides on this topic are being prepared. <a href="/legal-guides/all/">Browse the published guides</a>.</p>'
@@ -146,6 +151,8 @@ def build_outputs(root):
             'TOPIC_NAME': escape(c['name']), 'TOPIC_DESCRIPTION': escape(c['description']), 'TOPIC_CARDS': cards,
             'TOPIC_NOTE': '<p class="library-note">Explore the <a href="/dispute-resolution/">Dispute Resolution section</a> for more context on these approaches.</p>' if c['id'] == 'dispute-resolution' else '',
         })
+        if c['id'] in topic_intros:
+            body = body.replace(f'<p class="library-intro">{escape(c["description"])}</p>', topic_intros[c['id']])
         page(f'/legal-guides/topics/{c["id"]}/', f'{c["name"]} Guides | Pradhara Kotambage', c['description'] + ' Practical guides to Sri Lankan law.', body)
     xml = (root / 'sitemap.xml').read_text(encoding='utf-8')
     routes = ['/' + p.removesuffix('index.html') for p in outputs]
