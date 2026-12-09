@@ -386,13 +386,3 @@ document.querySelectorAll(".site-footer .footer-title").forEach((el) => {
   credential.textContent = "IMC Certified Professional Mediator";
   el.append(credential);
 });
-document.querySelectorAll(".author-note p").forEach((el) => {
-  if (el.textContent.includes("IMC Certified Professional Mediator")) return;
-  if (!el.textContent.includes("Pradhara Kotambage") && !el.textContent.includes("කොටඹගේ")) return;
-  if (document.documentElement.lang.toLowerCase().startsWith("si")) {
-    el.append(document.createTextNode(" International Mediation Campus (IMC) ආයතනයේ සහතිකලත් වෘත්තීය සමථකරුවෙකි (IMC Certified Professional Mediator)."));
-  } else {
-    el.textContent = el.textContent.replace("a developing professional focus on mediation", "a professional focus on mediation");
-    el.append(document.createTextNode(" He is an IMC Certified Professional Mediator."));
-  }
-});
