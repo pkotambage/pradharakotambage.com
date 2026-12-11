@@ -425,7 +425,7 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
     tools.append(copy);
   }
   tools.append(status);
-  if(shell===article)article.prepend(tools);else shell.insertBefore(tools,article);
+  article.before(tools);
   const headings=[...article.querySelectorAll('h2')].filter(h=>!h.closest('.related-block,.article-callout,.author-note,.article-disclaimer,.series-nav,.source-note') && h.textContent.trim());
   if(headings.length<3)return;
   const toc=document.createElement('details');toc.className='v3-article-toc';toc.open=true;
@@ -436,4 +436,20 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
     const li=document.createElement('li'), a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent.trim();li.append(a);list.append(li);
   });
   toc.append(list);tools.after(toc);
+})();
+
+/* Reveal original presentation downloads only when the matching binary exists. */
+(() => {
+  const panel=document.getElementById('sme-original-downloads');
+  if(!panel)return;
+  panel.querySelectorAll('[data-sme-download]').forEach(async link=>{
+    try{
+      const response=await fetch(link.href,{method:'HEAD',cache:'no-store'});
+      if(!response.ok)return;
+      const type=response.headers.get('Content-Type')||'';
+      if(type.includes('text/html'))return;
+      link.hidden=false;
+      panel.hidden=false;
+    }catch(_){}
+  });
 })();
