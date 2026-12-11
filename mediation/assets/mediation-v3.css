@@ -48,3 +48,7 @@
 .v3-mediation--sme .sme-hero .wrap,.v3-mediation--sme .sme-content .wrap{width:auto;max-width:1160px;padding-inline:26px}
 @media(max-width:480px){.v3-mediation--sme .sme-hero .wrap,.v3-mediation--sme .sme-content .wrap{padding-inline:18px}}
 @media print{body.sme-print.v3-mediation--sme .sme-content .wrap{max-width:none;width:100%;padding:0}}
+
+/* Preserve Sinhala glyph shaping and comfortable heading line height. */
+html[lang="si"] .v3-mediation :is(h1,h2,h3,.med-nav a,.med-mobile,.sme-button,.v3-button){font-family:var(--v3-sinhala);letter-spacing:normal;line-height:1.65}
+html[lang="si"] .v3-mediation .v3-kicker{text-transform:none;letter-spacing:normal;font-family:var(--v3-sinhala)}
