@@ -24,13 +24,13 @@
 .v3-mediation .v3-med-art img[src$=".svg"]{background:#fffdf9}
 .v3-mediation .v3-med-notice{padding-block:18px}
 .v3-mediation .v3-med-notice .note{margin:0;border-left-color:#c49a52;background:#efe3c5;color:#17324d;border-radius:4px}
-.v3-mediation .med-content .section,.v3-mediation .sme-content .section{padding-block:clamp(28px,4vw,52px)}
+.v3-mediation .med-content .section{padding-block:clamp(28px,4vw,52px)}
 .v3-mediation .med-content .section:first-child{padding-top:clamp(22px,3vw,40px)}
-.v3-mediation .med-content h2,.v3-mediation .sme-content h2{font-size:clamp(1.55rem,2.65vw,2.25rem);line-height:1.25;margin:0 0 16px}
+.v3-mediation .med-content h2{font-size:clamp(1.55rem,2.65vw,2.25rem);line-height:1.25;margin:0 0 16px}
 .v3-mediation .med-content h2:not(:first-child){margin-top:24px}
-.v3-mediation .med-content .card,.v3-mediation .sme-content .card{background:#fffdf9;border:1px solid #d8ddd9;border-radius:8px;box-shadow:0 8px 24px #17324d0e;min-width:0}
+.v3-mediation .med-content .card{background:#fffdf9;border:1px solid #d8ddd9;border-radius:8px;box-shadow:0 8px 24px #17324d0e;min-width:0}
 .v3-mediation .med-content .grid,.v3-mediation .med-content .explore-grid{margin-block:18px 26px;gap:18px}
-.v3-mediation .med-content .card h3,.v3-mediation .sme-content .card h3{font-size:clamp(1.18rem,2vw,1.45rem);line-height:1.3}
+.v3-mediation .med-content .card h3{font-size:clamp(1.18rem,2vw,1.45rem);line-height:1.3}
 .v3-mediation .med-content .button{min-height:44px;display:inline-flex;align-items:center;padding:10px 16px;border-radius:5px;background:#17324d;color:#fff}
 .v3-mediation .med-content .pdf-download{margin-top:6px}
 .v3-mediation .med-content ol{padding-inline-start:1.5em}.v3-mediation .med-content ol li{padding-block:8px}
@@ -42,3 +42,9 @@
 @media(max-width:760px){.v3-mediation .wrap{width:calc(100% - 32px)}.v3-mediation .med-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.v3-mediation .med-nav[hidden]{display:none}.v3-mediation .med-nav a{padding:10px 9px;font-size:.88rem}.v3-mediation .med-mobile{min-height:44px}.v3-mediation .v3-med-hero{padding-block:32px}}
 @media(max-width:400px){.v3-mediation .med-nav{grid-template-columns:1fr}.v3-mediation .v3-med-copy h1{font-size:1.95rem}}
 @media print{body.sme-print.v3-mediation .v3-med-language{display:none!important}body.sme-print.v3-mediation .wrap{width:100%;max-width:none;padding:0}}
+
+/* Keep the benchmark SME hero and content geometry intact; only its common
+   navigation and language strip inherit the Mediation 2.0 design. */
+.v3-mediation--sme .sme-hero .wrap,.v3-mediation--sme .sme-content .wrap{width:auto;max-width:1160px;padding-inline:26px}
+@media(max-width:480px){.v3-mediation--sme .sme-hero .wrap,.v3-mediation--sme .sme-content .wrap{padding-inline:18px}}
+@media print{body.sme-print.v3-mediation--sme .sme-content .wrap{max-width:none;width:100%;padding:0}}
