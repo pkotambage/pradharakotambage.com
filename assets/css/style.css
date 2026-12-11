@@ -578,3 +578,32 @@ html[lang="si"] h1, html[lang="si"] h2, html[lang="si"] h3 { letter-spacing: 0; 
   .site-nav.nav-enhanced > a.active,.site-nav.nav-enhanced .nav-parent-button.active {border-bottom:0;border-left:3px solid var(--terracotta);padding:10px 12px;background:#f1e8db;}
   .site-nav.nav-enhanced > a.nav-support-start {margin-top:7px;box-shadow:0 -1px 0 var(--line);}
 }
+
+/* Website 3.0 — shared primary navigation. Preserve the established menu
+   breakpoint, mobile toggle behavior, dropdowns and search interaction. */
+.site-header{background:#fffdf9;border-bottom:1px solid #d8ddd9;box-shadow:0 3px 12px rgba(23,50,77,.045)}
+.site-header .brand-name{color:#17324d}
+.site-header .brand-subtitle{color:#43545f}
+.site-header .site-nav.nav-enhanced > a.active,
+.site-header .site-nav.nav-enhanced .nav-parent-button.active{border-bottom-color:#c49a52;color:#17324d}
+.site-header .site-nav.nav-enhanced > a:hover,
+.site-header .site-nav.nav-enhanced .nav-parent-button:hover,
+.site-header .site-nav.nav-enhanced .nav-parent-button[aria-expanded="true"],
+.site-header .site-nav .site-search-toggle:hover{background:#efe3c5;color:#17324d}
+.site-header .site-nav .nav-submenu,
+.site-header .site-nav .site-search-panel{border-top-color:#c49a52}
+.site-header .site-nav .nav-submenu a.active{background:#efe3c5;color:#17324d}
+.site-header .site-nav .nav-submenu a:hover,
+.site-header .site-nav .nav-submenu a:focus-visible{background:#f7f1e7;color:#17324d}
+.site-header .site-search-toggle:focus-visible,
+.site-header .nav-parent-button:focus-visible,
+.site-header .menu-toggle:focus-visible,
+.site-header .site-nav a:focus-visible{outline:3px solid #8b682f;outline-offset:2px;box-shadow:none}
+@media(min-width:1101px){.site-header .site-nav.nav-enhanced > a.nav-support-start::before{background:#d8ddd9}}
+@media(max-width:1100px){
+ .site-header .site-nav.nav-enhanced{background:#fffdf9}
+ .site-header .site-nav.nav-enhanced > a.active,
+ .site-header .site-nav.nav-enhanced .nav-parent-button.active{border-left-color:#c49a52;border-bottom:0;background:#efe3c5;color:#17324d}
+ .site-header .site-nav.nav-enhanced .nav-submenu{background:#f7f1e7;border-left-color:#c49a52}
+}
+@media(prefers-reduced-motion:reduce){.site-header .nav-chevron{transition:none}}
