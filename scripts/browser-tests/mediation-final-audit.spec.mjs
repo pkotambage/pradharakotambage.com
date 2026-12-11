@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-const pairs = ['/', '/explore/', '/pro-bono/', '/process/', '/fees/', '/documents/', '/enquiries/'];
-const englishRoutes = ['/mediation/', '/mediation/explore/', '/mediation/profile/', '/mediation/pro-bono/', '/mediation/process/', '/mediation/rules-and-ethics/', '/mediation/fees/', '/mediation/documents/', '/mediation/enquiries/', '/dispute-resolution/'];
-const sinhalaRoutes = ['/si/mediation/', '/si/mediation/explore/', '/mediation/profile/', '/si/mediation/pro-bono/', '/si/mediation/process/', '/mediation/rules-and-ethics/', '/si/mediation/fees/', '/si/mediation/documents/', '/si/mediation/enquiries/', '/si/dispute-resolution/'];
+const pairs = ['/', '/explore/', '/sme/', '/profile/', '/pro-bono/', '/process/', '/rules-and-ethics/', '/fees/', '/documents/', '/enquiries/'];
+const englishRoutes = ['/mediation/', '/mediation/explore/', '/mediation/sme/', '/mediation/profile/', '/mediation/pro-bono/', '/mediation/process/', '/mediation/rules-and-ethics/', '/mediation/fees/', '/mediation/documents/', '/mediation/enquiries/', '/dispute-resolution/'];
+const sinhalaRoutes = ['/si/mediation/', '/si/mediation/explore/', '/si/mediation/sme/', '/si/mediation/profile/', '/si/mediation/pro-bono/', '/si/mediation/process/', '/si/mediation/rules-and-ethics/', '/si/mediation/fees/', '/si/mediation/documents/', '/si/mediation/enquiries/', '/si/dispute-resolution/'];
 const routes = [...new Set([...englishRoutes, ...sinhalaRoutes])].filter(x => x.startsWith('/mediation/') || x.startsWith('/si/mediation/'));
 
 for (const suffix of pairs) {
