@@ -57,3 +57,7 @@ html[lang="si"] .v3-professional :is(h1,h2,h3),.v3-professional [lang="si"]{font
 .v3-professional .policy-main{background:#f7f1e7;padding-block:clamp(28px,4vw,52px)}
 .v3-professional .policy-card{border-radius:8px;min-width:0;box-shadow:0 8px 24px #17324d0c}
 .v3-professional .policy-card h2{font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.35}
+
+html[lang="si"] .v3-professional .resolution-hero-inner{grid-template-columns:1fr}
+.v3-professional .resolution-hero .v3-language a[aria-current="page"]{background:#e5c58b;color:#17324d;border-color:#e5c58b}
+.v3-professional .resolution-hero .v3-language a:not([aria-current="page"]){background:#fffdf9;color:#17324d}
