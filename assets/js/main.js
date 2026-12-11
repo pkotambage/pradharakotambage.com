@@ -438,18 +438,4 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
   toc.append(list);tools.after(toc);
 })();
 
-/* Reveal original presentation downloads only when the matching binary exists. */
-(() => {
-  const panel=document.getElementById('sme-original-downloads');
-  if(!panel)return;
-  panel.querySelectorAll('[data-sme-download]').forEach(async link=>{
-    try{
-      const response=await fetch(link.href,{method:'HEAD',cache:'no-store'});
-      if(!response.ok)return;
-      const type=response.headers.get('Content-Type')||'';
-      if(type.includes('text/html'))return;
-      link.hidden=false;
-      panel.hidden=false;
-    }catch(_){}
-  });
-})();
+
