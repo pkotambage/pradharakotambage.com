@@ -1,0 +1,49 @@
+/* Website 3.0: knowledge hubs and professional pages. */
+.v3-hub .library-page{background:#f7f1e7;padding:0 0 clamp(42px,5vw,72px)}
+.v3-hub .v3-library-hero{padding-block:clamp(32px,5vw,64px);border-left:5px solid #c49a52}
+.v3-hub .v3-library-hero h1{color:#fff;font:700 clamp(2rem,4vw,3.5rem)/1.16 Georgia,serif;margin:0 0 14px}
+.v3-hub .v3-library-hero .eyebrow{color:#e5c58b}
+.v3-hub .v3-library-hero .library-intro,.v3-hub .v3-library-hero .library-crumb{color:#e3eaf0;margin-bottom:0}
+.v3-hub .v3-library-hero .library-crumb{margin-bottom:14px}
+.v3-hub .library-page>.container{padding-top:30px}
+.v3-hub .library-page .library-section{margin-top:36px}
+.v3-hub .library-grid{gap:18px}
+.v3-hub .library-topic,.v3-hub .library-guide{border-radius:8px;background:#fffdf9;box-shadow:0 8px 24px #17324d0c}
+.v3-hub .library-topic{border-top:4px solid #c49a52}
+.v3-hub .library-topic .topic-icon{background:#efe3c5;color:#17324d}
+.v3-hub .library-page .library-topic h3,.v3-hub .library-page .library-guide :is(h2,h3){font-size:clamp(1.2rem,2vw,1.45rem);line-height:1.35}
+.v3-hub .library-page .article-search-panel{margin:0 0 24px;border:1px solid #d8ddd9;border-top:4px solid #c49a52;border-radius:8px;box-shadow:0 8px 24px #17324d0c}
+.v3-hub .article-search-panel .article-search-submit,.v3-hub .article-search-panel .article-search-clear{min-height:44px;border-radius:5px}
+.v3-hub .library-page .library-search{min-height:44px;border-radius:5px}
+.v3-hub .language-links a,.v3-hub .guide-links a{border:1px solid #c49a52;border-radius:5px;text-decoration:none;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center}
+.v3-hub .language-links a:hover,.v3-hub .guide-links a:hover{background:#efe3c5}
+.v3-hub .library-guide[hidden]{display:none!important}
+.v3-professional :is(.practice-hero,.resolution-hero,.about-hero,.contact-hero,.resources-hero){background:#17324d;color:#fff;border-left:5px solid #c49a52;border-bottom:0}
+.v3-professional :is(.practice-hero,.resolution-hero,.about-hero,.contact-hero,.resources-hero)::before{display:none}
+.v3-professional :is(.practice-hero,.resolution-hero,.about-hero,.contact-hero,.resources-hero) h1{color:#fff;font-size:clamp(2rem,4vw,3.75rem);line-height:1.18;letter-spacing:-.025em}
+.v3-professional :is(.practice-hero,.resolution-hero,.about-hero,.contact-hero,.resources-hero) .eyebrow{color:#e5c58b}
+.v3-professional :is(.practice-hero,.resolution-hero,.about-hero,.contact-hero,.resources-hero) .lead{color:#e3eaf0;line-height:1.65}
+.v3-professional :is(.practice-hero-inner,.resolution-hero-inner,.about-hero-inner,.contact-hero .inner,.resources-hero .inner){padding-block:clamp(36px,5vw,68px);min-height:0}
+.v3-professional .practice-hero h1 span[lang="si"]{display:block;color:#e5c58b;font-size:.51em;line-height:1.65;margin-top:14px;letter-spacing:0}
+.v3-professional :is(.practice-focus,.resolution-principle){background:#fffdf9;color:#17324d;border:1px solid #c49a52;border-radius:8px}
+.v3-professional :is(.practice-focus,.resolution-principle) p{color:#17324d}
+.v3-professional .about-portrait img{box-shadow:0 14px 36px #10273b55;border-radius:8px}
+.v3-professional .about-language{padding-block:10px;min-height:66px}
+.v3-professional .about-language button{min-height:44px;border:1px solid #c49a52;border-radius:5px}
+.v3-professional :is(.practice-main,.resolution-main,.about-body,.contact-main,.resources-main){background:#f7f1e7;padding-block:clamp(30px,4vw,56px)}
+.v3-professional :is(.language-panel,.future-card,.resolution-card,.resource-card,.contact-card,.note-card,.approaches-card,.resolution-cluster){border-radius:8px;min-width:0;box-shadow:0 8px 24px #17324d0c}
+.v3-professional .future-section{margin-top:36px}
+.v3-professional .future-section h2,.v3-professional .resource-section h2{font-size:clamp(1.5rem,2.8vw,2.2rem)}
+.v3-professional .approaches-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.v3-professional .approaches-list p{padding:16px;background:#fffdf9;border:1px solid #d8ddd9;border-radius:6px;margin:0}
+.v3-professional .contact-card,.v3-professional .note-card{border-top-color:#c49a52}
+.v3-professional .contact-card .social-link{color:#fff}
+.v3-professional .resource-domain{overflow-wrap:anywhere}
+.v3-professional .resource-card .verified{color:#17324d;background:#efe3c5}
+.v3-professional .site-footer,.v3-hub .site-footer{border-top-color:#c49a52}
+.v3-professional .v3-language a,.v3-professional .v3-language .current{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:5px;padding:9px 14px;border:1px solid #c49a52;background:#fffdf9;color:#17324d;text-decoration:none}
+.v3-professional .v3-language .current{background:#17324d;color:white;border-color:#e5c58b}
+.v3-professional .resolution-hero .v3-language{justify-content:flex-start;margin-top:20px}
+.v3-professional .resolution-head h1{font-family:var(--v3-sinhala);line-height:1.55}
+html[lang="si"] .v3-professional :is(h1,h2,h3),.v3-professional [lang="si"]{font-family:var(--v3-sinhala);letter-spacing:normal;line-height:1.65}
+@media(max-width:760px){.v3-professional .approaches-list{grid-template-columns:1fr}.v3-professional .practice-hero h1 span[lang="si"]{font-size:.65em}.v3-hub .library-page .library-grid{grid-template-columns:1fr}}
