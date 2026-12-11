@@ -127,6 +127,19 @@ def build_outputs(root):
     guides, categories = data['guides'], data['categories']
     outputs = {}
     def page(route, title, description, body, directory=False):
+        # Website 3.0: split the generated body into its navy hero and content.
+        # Keep the landing search in the hero; the directory filter stays below it.
+        match = re.match(r'(.*?<h1>.*?</h1><p class="library-intro">.*?</p>)', body, re.S)
+        if not match:
+            raise ValueError(f'Missing guide hero in {route}')
+        hero, remainder = match[1], body[match.end():]
+        if route == '/legal-guides/':
+            search = re.match(r'<form class="article-search-panel".*?</form>', remainder, re.S)
+            if not search:
+                raise ValueError('Missing landing search form')
+            hero += search[0]
+            remainder = remainder[search.end():]
+        body = '<section class="v3-library-hero v3-dark"><div class="container">' + hero + '</div></section><div class="container">' + remainder
         outputs[route.strip('/') + '/index.html'] = render(root, 'guides-page.html.tpl', {
             'TITLE': escape(title), 'DESCRIPTION': escape(description, quote=True),
             'CANONICAL': BASE + route, 'BODY': body,
