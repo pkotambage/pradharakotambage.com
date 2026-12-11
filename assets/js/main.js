@@ -242,38 +242,21 @@ if (siteNav && menuToggle) {
   }
 }
 
-// Connect the official Facebook page from the site-wide footer.
-document.querySelectorAll('.site-footer .footer-links').forEach((links) => {
-  if (links.querySelector('a[href*="facebook.com/lawinpractice.lk"]')) return;
-
-  const separator = document.createElement('span');
-  separator.textContent = '·';
-  separator.setAttribute('aria-hidden', 'true');
-
-  const facebookLink = document.createElement('a');
-  facebookLink.className = 'facebook-footer-link';
-  facebookLink.href = 'https://www.facebook.com/lawinpractice.lk';
-  facebookLink.target = '_blank';
-  facebookLink.rel = 'noopener noreferrer';
-  facebookLink.setAttribute('aria-label', 'Law in Practice on Facebook (opens in a new tab)');
-  facebookLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V7c0-.7.5-1 1.2-1H17V3h-2.6C11.7 3 10 4.6 10 7.1v1.4H7V12h3v9h4v-9h2.7l.5-3.5H14Z"/></svg><span>Facebook</span>';
-
-  links.append(separator, facebookLink);
-});
-
-// Connect the professional LinkedIn profile in shared footers without duplicating static links.
-document.querySelectorAll('.site-footer .footer-links').forEach((links) => {
-  if (links.querySelector('a[href="https://www.linkedin.com/in/pradhara-kotambage/"]')) return;
-  const separator = document.createElement('span');
-  separator.textContent = '·';
-  separator.setAttribute('aria-hidden', 'true');
-  const link = document.createElement('a');
-  link.className = 'linkedin-footer-link';
-  link.href = 'https://www.linkedin.com/in/pradhara-kotambage/';
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 10h4v11H3zm7 0h4v1.5c.8-1.1 2-1.8 3.5-1.8 3.2 0 4.5 2 4.5 5.1V21h-4v-5.5c0-1.6-.5-2.4-1.8-2.4-1.4 0-2.2 1-2.2 2.4V21h-4z"/></svg><span>LinkedIn</span>';
-  links.append(separator, link);
+// Keep professional social profiles in a dedicated, accessible footer row.
+document.querySelectorAll('.site-footer').forEach((footer) => {
+  if (footer.querySelector('.social-links')) return;
+  const links = footer.querySelector('.footer-links');
+  // Remove legacy inline social anchors and their preceding separators, if present.
+  if (links) links.querySelectorAll('a.facebook-footer-link, a.linkedin-footer-link, a[href*="facebook.com/lawinpractice.lk"], a[href*="linkedin.com/in/pradhara-kotambage/"], a[href="https://x.com/PradharaK"]').forEach((link) => {
+    const previous = link.previousElementSibling;
+    if (previous && previous.tagName === 'SPAN' && previous.textContent.trim() === '·') previous.remove();
+    link.remove();
+  });
+  const wrapper = document.createElement('div');
+  wrapper.innerHTML = "<nav class=\"social-links\" aria-label=\"Social media\"><a class=\"social-link social-linkedin\" href=\"https://www.linkedin.com/in/pradhara-kotambage/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Pradhara Kotambage on LinkedIn (opens in a new tab)\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 10h4v11H3zm7 0h4v1.5c.8-1.1 2-1.8 3.5-1.8 3.2 0 4.5 2 4.5 5.1V21h-4v-5.5c0-1.6-.5-2.4-1.8-2.4-1.4 0-2.2 1-2.2 2.4V21h-4z\"/></svg><span>LinkedIn</span></a><a class=\"social-link social-facebook\" href=\"https://www.facebook.com/lawinpractice.lk\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Law in Practice on Facebook (opens in a new tab)\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14 8.5V7c0-.7.5-1 1.2-1H17V3h-2.6C11.7 3 10 4.6 10 7.1v1.4H7V12h3v9h4v-9h2.7l.5-3.5H14Z\"/></svg><span>Facebook</span></a><a class=\"social-link social-x\" href=\"https://x.com/PradharaK\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Pradhara Kotambage on X (Twitter) (opens in a new tab)\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.491h2.04L6.488 3.24H4.298l13.313 17.404Z\"/></svg><span>X</span></a></nav>";
+  const social = wrapper.firstElementChild;
+  if (links) links.after(social);
+  else (footer.querySelector('.disclaimer') || footer).append(social);
 });
 
 // Optional GA4: no Google script or analytics request before an explicit choice.
