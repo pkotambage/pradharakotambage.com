@@ -384,3 +384,25 @@ document.querySelectorAll(".site-footer .footer-title").forEach((el) => {
   credential.textContent = "IMC Certified Professional Mediator";
   el.append(credential);
 });
+
+// Add the SME resource centre to mediation subnavigation on older pages.
+document.querySelectorAll('.med-nav').forEach((nav) => {
+  if (nav.querySelector('a[href="/mediation/sme/"],a[href="/si/mediation/sme/"]')) return;
+  const explore = nav.querySelector('a[href="/mediation/explore/"],a[href="/si/mediation/explore/"]');
+  if (!explore) return;
+  const si = document.documentElement.lang.toLowerCase().startsWith('si');
+  const link = document.createElement('a');
+  link.href = si ? '/si/mediation/sme/' : '/mediation/sme/';
+  link.textContent = si ? 'ව්‍යාපාර හා SMEs' : 'Businesses & SMEs';
+  // The mediator profile switches both languages without navigating to another page.
+  if (nav.querySelector('[data-profile-lang]')) {
+    const update = () => {
+      const current = document.querySelector('[data-profile-choice][aria-pressed="true"]')?.dataset.profileChoice;
+      link.href = current === 'si' ? '/si/mediation/sme/' : '/mediation/sme/';
+      link.textContent = current === 'si' ? 'ව්‍යාපාර හා SMEs' : 'Businesses & SMEs';
+    };
+    document.querySelectorAll('[data-profile-choice]').forEach((button) => button.addEventListener('click', update));
+    update();
+  }
+  explore.after(link);
+});
