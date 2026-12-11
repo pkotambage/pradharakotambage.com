@@ -103,3 +103,6 @@ html[lang="si"] .v3-professional .resolution-hero-inner{display:grid;grid-templa
 .v3-professional .v3-editorial-feature--secondary{margin-top:36px}
 .v3-professional .resolution-card.pending{border-top:3px solid #c49a52;background:#fffdf9}
 .v3-professional .development-note p+p{margin-top:12px}
+
+/* Keep the dispute-resolution hero illustration in the responsive 16:9 image system. */
+.v3-professional .v3-resolution-art img{aspect-ratio:16/9;object-fit:contain}
