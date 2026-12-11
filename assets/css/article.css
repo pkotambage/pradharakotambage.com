@@ -242,3 +242,46 @@ html[lang="si"] .article-content h3 { line-height: 1.38; letter-spacing: 0; over
   .article-hero .article-language-switch.article-language-bar {width:100%;padding:11px;gap:7px}
   .article-hero .article-language-switch.article-language-bar .article-language-label {flex-basis:100%}
 }
+
+/* Website 3.0 — shared long-form reading experience. */
+.article-main{background:#fffdf9}
+.article-main .article-hero{background:#17324d;border-bottom:0;color:white}
+.article-main .article-hero::before{width:5px;background:#c49a52}
+.article-main .article-hero-inner{max-width:900px;padding-block:clamp(36px,5vw,64px)}
+.article-main .article-hero h1{color:#fff;font-size:clamp(2rem,4.3vw,3.65rem);line-height:1.18;letter-spacing:-.025em}
+.article-main .article-hero .eyebrow{color:#e5c58b}
+.article-main .article-hero .breadcrumbs,.article-main .article-hero .article-dek,.article-main .article-meta{color:#e3eaf0}
+.article-main .article-hero .breadcrumbs a,.article-main .article-hero .article-meta strong{color:#fff}
+.article-main .article-hero .article-dek{font-size:1.12rem;line-height:1.65}
+.article-main .article-hero .article-language-switch.article-language-bar{background:transparent;border:0;padding:0;box-shadow:none;gap:8px}
+.article-main .article-hero .article-language-switch.article-language-bar .article-language-label{color:#e3eaf0}
+.article-main .article-hero .article-language-switch.article-language-bar :is(a,.current){border-radius:5px;border-color:#c49a52;min-height:44px;display:inline-flex;align-items:center;padding:9px 14px}
+.article-main .article-hero .article-language-switch.article-language-bar .current{background:#e5c58b;color:#17324d}
+.article-main .article-hero a:focus-visible{outline:3px solid #e5c58b;outline-offset:4px;box-shadow:none}
+.article-main .article-shell{width:min(calc(100% - 40px),780px);padding-block:32px 64px}
+.article-main .article-content{font-size:1.08rem;line-height:1.83}
+.article-main .article-content h2{font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.3;scroll-margin-top:120px;text-wrap:pretty}
+.article-main .article-content h3{line-height:1.4;scroll-margin-top:120px}
+.article-main .article-content p a:not(.button){text-decoration:underline;text-underline-offset:3px}
+.article-main .article-feature-image{max-width:780px;box-shadow:0 9px 24px #17324d0b}
+.article-main .v3-article-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.article-main .v3-article-tools button{font:600 .9rem/1.35 system-ui,sans-serif;min-height:44px;border:1px solid #b9c4c5;border-radius:5px;background:#fffdf9;color:#17324d;padding:8px 14px;cursor:pointer}
+.article-main .v3-article-tools button:hover{background:#efe3c5}
+.article-main .v3-article-tools [role=status]{font-size:.9rem;color:#43545f}
+.article-main .v3-article-toc{margin:0 0 28px;background:#f7f1e7;border:1px solid #d8ddd9;border-left:4px solid #c49a52;padding:18px 22px;border-radius:6px}
+.article-main .v3-article-toc summary{font-weight:700;cursor:pointer;color:#17324d}
+.article-main .v3-article-toc ol{margin:12px 0 0;padding-inline-start:1.4em}
+.article-main .v3-article-toc li{margin:8px 0}
+.article-main .v3-article-toc a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+html[lang="si"] .article-main :is(h1,h2,h3,.article-content,.article-dek,.v3-article-toc,.v3-article-tools button){font-family:"Noto Sans Sinhala","Iskoola Pota","Nirmala UI",sans-serif;letter-spacing:normal;line-height:1.7}
+@media(max-width:700px){.article-main .article-shell{width:calc(100% - 28px)}.article-main .article-content{font-size:1rem}.article-main .article-hero h1{font-size:clamp(1.85rem,7vw,2.65rem)}.article-main .article-content h2{scroll-margin-top:100px}}
+@media print{body.v3-article-print .site-header,body.v3-article-print .site-footer,body.v3-article-print .analytics-choice,body.v3-article-print .v3-article-tools,body.v3-article-print .v3-article-toc,body.v3-article-print .article-language-switch,body.v3-article-print .skip-link{display:none!important}body.v3-article-print .article-hero{background:#fff!important;color:#000!important}body.v3-article-print .article-hero *{color:#000!important}body.v3-article-print .article-hero-inner,body.v3-article-print .article-shell{width:100%;max-width:none;padding:12px 0}body.v3-article-print .article-feature-image{max-width:450px;margin:10px auto}body.v3-article-print .article-content h2{break-after:avoid}body.v3-article-print .article-content{font-size:11pt}}
+
+/* Reading controls and bilingual article contrast. */
+.article-main .article-hero .article-language-switch.article-language-bar .article-language-label{flex-basis:auto}
+.article-main .article-hero .article-language-switch.article-language-bar a{background:#fffdf9;color:#17324d}
+.article-main .v3-article-toc ol{list-style: none;padding-inline-start:0}
+.article-main .v3-article-toc li{border-top:1px solid #ded8cc;padding-top:7px}
+.article-main .v3-article-toc li:first-child{border:0;padding-top:0}
+.article-main .v3-article-toc a{display:inline-block;padding:3px 0}
+@media(max-width:500px){.article-main .article-hero .article-language-switch.article-language-bar .article-language-label{flex-basis:100%}}
