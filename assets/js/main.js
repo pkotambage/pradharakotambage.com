@@ -261,6 +261,21 @@ document.querySelectorAll('.site-footer .footer-links').forEach((links) => {
   links.append(separator, facebookLink);
 });
 
+// Connect the professional LinkedIn profile in shared footers without duplicating static links.
+document.querySelectorAll('.site-footer .footer-links').forEach((links) => {
+  if (links.querySelector('a[href="https://www.linkedin.com/in/pradhara-kotambage/"]')) return;
+  const separator = document.createElement('span');
+  separator.textContent = '·';
+  separator.setAttribute('aria-hidden', 'true');
+  const link = document.createElement('a');
+  link.className = 'linkedin-footer-link';
+  link.href = 'https://www.linkedin.com/in/pradhara-kotambage/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.innerHTML = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 10h4v11H3zm7 0h4v1.5c.8-1.1 2-1.8 3.5-1.8 3.2 0 4.5 2 4.5 5.1V21h-4v-5.5c0-1.6-.5-2.4-1.8-2.4-1.4 0-2.2 1-2.2 2.4V21h-4z"/></svg><span>LinkedIn</span>';
+  links.append(separator, link);
+});
+
 // Optional GA4: no Google script or analytics request before an explicit choice.
 (() => {
   const measurementId = 'G-WNM4XQ40B7';
