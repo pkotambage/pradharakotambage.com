@@ -99,3 +99,7 @@ html[lang="si"] .v3-professional .resolution-hero-inner{display:grid;grid-templa
 @media(max-width:950px){.v3-hub .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v3-professional .resolution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.v3-professional .practice-hero-inner,.v3-professional .resolution-hero-inner,html[lang="si"] .v3-professional .resolution-hero-inner,.v3-hub .library-grid,.v3-professional .resolution-grid{grid-template-columns:1fr}.v3-hub .v3-library-hero .article-search-panel{padding:16px}.v3-professional .v3-resolution-visual{max-width:680px}}
 @media(prefers-reduced-motion:reduce){.v3-professional .resolution-card{transition:none}.v3-professional .resolution-card:hover{transform:none}}
+
+.v3-professional .v3-editorial-feature--secondary{margin-top:36px}
+.v3-professional .resolution-card.pending{border-top:3px solid #c49a52;background:#fffdf9}
+.v3-professional .development-note p+p{margin-top:12px}
