@@ -406,3 +406,34 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
   }
   explore.after(link);
 });
+
+/* Website 3.0 — progressively enhanced article reading controls. */
+(() => {
+  const main=document.querySelector('.article-main'), article=main?.querySelector('.article-content');
+  if(!main || !article || main.querySelector('.v3-article-tools')) return;
+  const si=document.documentElement.lang.toLowerCase().startsWith('si');
+  const shell=main.querySelector('.article-shell') || article;
+  const tools=document.createElement('div'); tools.className='v3-article-tools';
+  const status=document.createElement('span'); status.setAttribute('role','status');
+  const print=document.createElement('button'); print.type='button'; print.textContent=si?'මුද්‍රණය / PDF':'Print / save as PDF';
+  print.addEventListener('click',()=>{document.body.classList.add('v3-article-print');window.print();});
+  window.addEventListener('afterprint',()=>document.body.classList.remove('v3-article-print'));
+  tools.append(print);
+  if(navigator.clipboard?.writeText){
+    const copy=document.createElement('button');copy.type='button';copy.textContent=si?'සබැඳිය පිටපත් කරන්න':'Copy article link';
+    copy.addEventListener('click',async()=>{try{const canonical=document.querySelector('link[rel=canonical]')?.href || location.href.split('#')[0];await navigator.clipboard.writeText(canonical);status.textContent=si?'සබැඳිය පිටපත් කරන ලදී.':'Link copied.';}catch(_){status.textContent=si?'ලිපියේ සබැඳිය ලිපින තීරුවෙන් පිටපත් කරන්න.':'Copy the link from your browser address bar.';}});
+    tools.append(copy);
+  }
+  tools.append(status);
+  if(shell===article)article.prepend(tools);else shell.insertBefore(tools,article);
+  const headings=[...article.querySelectorAll('h2')].filter(h=>!h.closest('.related-block,.article-callout,.author-note,.article-disclaimer,.series-nav,.source-note') && h.textContent.trim());
+  if(headings.length<3)return;
+  const toc=document.createElement('details');toc.className='v3-article-toc';toc.open=true;
+  const summary=document.createElement('summary');summary.textContent=si?'මෙම ලිපියේ අන්තර්ගතය':'In this guide';toc.append(summary);
+  const list=document.createElement('ol');
+  headings.forEach((h,i)=>{
+    if(!h.id){let id='guide-section-'+(i+1);while(document.getElementById(id))id+='-a';h.id=id;}
+    const li=document.createElement('li'), a=document.createElement('a');a.href='#'+encodeURIComponent(h.id);a.textContent=h.textContent.trim();li.append(a);list.append(li);
+  });
+  toc.append(list);tools.after(toc);
+})();
