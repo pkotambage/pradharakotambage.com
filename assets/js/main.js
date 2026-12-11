@@ -426,7 +426,8 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
   }
   tools.append(status);
   article.before(tools);
-  const headings=[...article.querySelectorAll('h2')].filter(h=>!h.closest('.related-block,.article-callout,.author-note,.article-disclaimer,.series-nav,.source-note') && h.textContent.trim());
+  // Only primary headings in the article body; leave nested callouts and finishing blocks untouched.
+  const headings=[...article.querySelectorAll(':scope > h2')].filter(h=>h.textContent.trim());
   if(headings.length<3)return;
   const toc=document.createElement('details');toc.className='v3-article-toc';toc.open=true;
   const summary=document.createElement('summary');summary.textContent=si?'මෙම ලිපියේ අන්තර්ගතය':'In this guide';toc.append(summary);
