@@ -47,3 +47,13 @@
 .v3-professional .resolution-head h1{font-family:var(--v3-sinhala);line-height:1.55}
 html[lang="si"] .v3-professional :is(h1,h2,h3),.v3-professional [lang="si"]{font-family:var(--v3-sinhala);letter-spacing:normal;line-height:1.65}
 @media(max-width:760px){.v3-professional .approaches-list{grid-template-columns:1fr}.v3-professional .practice-hero h1 span[lang="si"]{font-size:.65em}.v3-hub .library-page .library-grid{grid-template-columns:1fr}}
+
+.v3-professional .policy-hero{background:#17324d;color:#fff;border-left:5px solid #c49a52}
+.v3-professional .policy-hero::before{display:none}
+.v3-professional .policy-hero .inner{padding-block:clamp(30px,4vw,54px);min-height:0}
+.v3-professional .policy-hero h1{color:#fff;font-size:clamp(2rem,4vw,3.4rem);line-height:1.18}
+.v3-professional .policy-hero .eyebrow{color:#e5c58b}
+.v3-professional .policy-hero .lead{color:#e3eaf0}
+.v3-professional .policy-main{background:#f7f1e7;padding-block:clamp(28px,4vw,52px)}
+.v3-professional .policy-card{border-radius:8px;min-width:0;box-shadow:0 8px 24px #17324d0c}
+.v3-professional .policy-card h2{font-size:clamp(1.3rem,2.3vw,1.85rem);line-height:1.35}
