@@ -331,10 +331,10 @@ h1, h2, h3 { text-wrap: balance; }
 .footer-tagline { color: #d6e1e6; margin-top: 26px; }
 .disclaimer { border-left: 1px solid rgba(255,255,255,.24); padding-left: 40px; font-size: .92rem; color: #d3dde2; }
 .disclaimer strong { color: white; }
-.footer-links { display: flex; gap: 12px; margin-top: 24px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .site-footer a { color: #f3f7f9; }
-.facebook-footer-link { display: inline-flex; align-items: center; gap: 4px; }
-.facebook-footer-link svg { width: 17px; height: 17px; fill: currentColor; }
+.facebook-footer-link, .linkedin-footer-link { display: inline-flex; align-items: center; gap: 4px; }
+.facebook-footer-link svg, .linkedin-footer-link svg { width: 17px; height: 17px; fill: currentColor; }
 
 .facebook-follow { margin-top: 32px; padding: 28px 30px; display: flex; align-items: center; justify-content: space-between; gap: 28px; background: #edf5f8; border: 1px solid #c8dde5; border-left: 5px solid #1877f2; }
 .facebook-follow h2 { margin: 4px 0 8px; }
