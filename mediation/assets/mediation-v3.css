@@ -95,3 +95,18 @@ html[lang=si] .med-menu-title{font-family:var(--v3-sinhala);line-height:1.6}
  .v3-mediation .med-nav-shell .med-nav a{flex-basis:46%;font-size:.94rem}
 }
 @media(max-width:359px){.v3-mediation .med-nav-shell .med-nav a{flex-basis:100%}}
+
+/* Keep language links distinct from the section navigation in both languages. */
+.v3-mediation .med-menu-head .v3-med-language a {
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:44px;padding:8px 16px;line-height:1.65;
+ background:#fff;color:#17324d;border:1px solid #bc934f;
+}
+.v3-mediation .med-menu-head .v3-med-language a:hover {background:#f5e6c6;color:#17324d}
+.v3-mediation .med-menu-head .v3-med-language a[aria-current="page"] {background:#17324d;color:#fff}
+.v3-mediation .med-menu-head a[lang="en"] {font-family:var(--v3-sans)}
+.v3-mediation .med-menu-head a[lang="si"] {font-family:var(--v3-sinhala)}
+.v3-mediation .med-menu-head .med-menu-title {line-height:1.6}
+.v3-mediation .med-menu-head .med-menu-hint,.v3-mediation .med-nav-shell .med-nav a,.v3-mediation .crumb {line-height:1.65}
+.v3-mediation .site-header .brand-subtitle {font-family:var(--v3-sans)}
+.v3-mediation .v3-med-copy .v3-button {line-height:1.65}
