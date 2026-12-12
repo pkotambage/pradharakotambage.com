@@ -52,3 +52,16 @@
 /* Preserve Sinhala glyph shaping and comfortable heading line height. */
 html[lang="si"] .v3-mediation :is(h1,h2,h3,.med-nav a,.med-mobile,.sme-button,.v3-button){font-family:var(--v3-sinhala);letter-spacing:normal;line-height:1.65}
 html[lang="si"] .v3-mediation .v3-kicker{text-transform:none;letter-spacing:normal;font-family:var(--v3-sinhala)}
+
+/* English mediation headings and FAQ titles */
+html[lang="en"] .v3-mediation main :is(h1,h2,h3,summary) {
+  font-family:var(--v3-serif);
+  font-weight:700;
+  text-transform:none;
+}
+html[lang="en"] .v3-mediation main :is(h2,h3) a { font:inherit; }
+html[lang="en"] .v3-mediation main :is(h3,summary) {
+  font-size:clamp(1.18rem,2vw,1.45rem);
+  line-height:1.3;
+}
+html[lang="en"] .v3-mediation main .sme-slide h3 { font-size:clamp(1.4rem,3vw,2rem); }
