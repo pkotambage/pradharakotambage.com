@@ -511,6 +511,8 @@ html[lang="si"] h1, html[lang="si"] h2, html[lang="si"] h3 { letter-spacing: 0; 
 /* Keep previous content breakpoints, but allow the shorter navigation at laptop sizes. */
 @media (min-width: 1101px) and (max-width: 1280px) {
   .site-nav.nav-enhanced { display: flex; position: static; top: auto; right: auto; left: auto; padding: 0; border: 0; background: transparent; flex-direction: row; align-items: center; gap: 10px; }
+  .site-nav.nav-enhanced > a { width: auto; white-space: nowrap; }
+  .site-nav.nav-enhanced > * { flex: 0 0 auto; }
   .menu-toggle.nav-toggle-enhanced { display: none; }
 }
 @media (max-width: 1100px) {
