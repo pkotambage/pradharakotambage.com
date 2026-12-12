@@ -440,3 +440,27 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
 })();
 
 
+
+// Keep the mediation menu visible through the footer, outside main's sticky boundary.
+{
+  const bar = document.querySelector('.v3-mediation main > .med-nav-shell');
+  const header = document.querySelector('.site-header');
+  if (bar && header) {
+    bar.parentElement.before(bar);
+    Object.assign(bar.style, { position: 'sticky', zIndex: '20', overflowY: 'auto' });
+    const updateOffsets = () => {
+      const top = header.offsetHeight;
+      bar.style.top = top + 'px';
+      bar.style.maxHeight = 'max(90px, 65vh - ' + top + 'px)';
+      document.documentElement.style.scrollPaddingTop = (top + bar.offsetHeight + 8) + 'px';
+    };
+    updateOffsets();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(updateOffsets);
+      observer.observe(header);
+      observer.observe(bar);
+    } else {
+      window.addEventListener('resize', updateOffsets);
+    }
+  }
+}
