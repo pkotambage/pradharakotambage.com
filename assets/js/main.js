@@ -415,14 +415,29 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
   const shell=main.querySelector('.article-shell') || article;
   const tools=document.createElement('div'); tools.className='v3-article-tools';
   const status=document.createElement('span'); status.setAttribute('role','status');
-  const print=document.createElement('button'); print.type='button'; print.textContent=si?'මුද්‍රණය / PDF':'Print / save as PDF';
-  print.addEventListener('click',()=>{document.body.classList.add('v3-article-print');window.print();});
-  window.addEventListener('afterprint',()=>document.body.classList.remove('v3-article-print'));
-  tools.append(print);
-  if(navigator.clipboard?.writeText){
-    const copy=document.createElement('button');copy.type='button';copy.textContent=si?'සබැඳිය පිටපත් කරන්න':'Copy article link';
-    copy.addEventListener('click',async()=>{try{const canonical=document.querySelector('link[rel=canonical]')?.href || location.href.split('#')[0];await navigator.clipboard.writeText(canonical);status.textContent=si?'සබැඳිය පිටපත් කරන ලදී.':'Link copied.';}catch(_){status.textContent=si?'ලිපියේ සබැඳිය ලිපින තීරුවෙන් පිටපත් කරන්න.':'Copy the link from your browser address bar.';}});
-    tools.append(copy);
+  const url=document.querySelector('link[rel=canonical]')?.href || location.href.split('#')[0];
+  const copy=document.createElement('button');
+  copy.type='button';
+  copy.textContent=si?'සබැඳිය පිටපත් කරන්න':'Copy link';
+  copy.addEventListener('click',async()=>{
+    try {
+      await navigator.clipboard.writeText(url);
+      status.textContent=si?'සබැඳිය පිටපත් කරන ලදී.':'Link copied.';
+    } catch {
+      window.prompt(copy.textContent,url);
+    }
+  });
+  tools.append(copy);
+  for(const [name,base] of [
+    ['WhatsApp','https://wa.me/?text='],
+    ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url=']
+  ]){
+    const share=document.createElement('button');
+    share.type='button';
+    share.textContent=name;
+    share.title=si?name+' හරහා බෙදාගන්න':'Share via '+name;
+    share.addEventListener('click',()=>window.open(base+encodeURIComponent(url),'_blank','noopener,noreferrer'));
+    tools.append(share);
   }
   tools.append(status);
   article.before(tools);
