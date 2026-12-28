@@ -3,3 +3,18 @@ test-results/
 playwright-report/
 __pycache__/
 *.pyc
+
+# Local credentials and recovery material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+credentials.json
+secrets.json
+backup-staging/
+restored/
+pradharakotambage-com-backup.tar.gz*
