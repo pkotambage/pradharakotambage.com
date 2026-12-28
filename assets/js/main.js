@@ -410,37 +410,79 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
 /* Website 3.0 — progressively enhanced article reading controls. */
 (() => {
   const main=document.querySelector('.article-main'), article=main?.querySelector('.article-content');
-  if(!main || !article || main.querySelector('.v3-article-tools')) return;
+  if(!main || !article || main.querySelector('.pk-share')) return;
   const si=document.documentElement.lang.toLowerCase().startsWith('si');
   const shell=main.querySelector('.article-shell') || article;
-  const tools=document.createElement('div'); tools.className='v3-article-tools';
-  const status=document.createElement('span'); status.setAttribute('role','status');
   const url=document.querySelector('link[rel=canonical]')?.href || location.href.split('#')[0];
-  const copy=document.createElement('button');
-  copy.type='button';
-  copy.textContent=si?'සබැඳිය පිටපත් කරන්න':'Copy link';
-  copy.addEventListener('click',async()=>{
-    try {
-      await navigator.clipboard.writeText(url);
-      status.textContent=si?'සබැඳිය පිටපත් කරන ලදී.':'Link copied.';
-    } catch {
-      window.prompt(copy.textContent,url);
+  const css=document.createElement('style');
+  css.textContent=`
+  .article-main .pk-share{margin:0 auto 24px;text-align:center;color:#193348;font:600 16px/1.55 system-ui,sans-serif}
+  .article-main .pk-share-end{margin:36px auto 28px;background:#fffcf4;border:1px solid #d5b778;border-radius:15px;padding:24px 10px}
+  .pk-share-end strong{display:block;font:700 1.4rem/1.5 Georgia,serif}
+  .pk-share-end .pk-invite{display:block;margin:6px auto 16px;font-size:15px;font-weight:400}
+  .pk-row{display:flex;justify-content:center;gap:clamp(4px,2vw,18px);flex-wrap:wrap;margin-top:12px}
+  .article-main .pk-row :is(a,button){display:flex;align-items:center;flex-direction:column;gap:6px;color:#193348;text-decoration:none;background:none;box-shadow:none;border:0;padding:0;margin:0;cursor:pointer;font:600 12px/1.5 system-ui,sans-serif;min-width:48px}
+  .pk-row svg{display:block;box-sizing:border-box;width:44px;height:44px;padding:9px;border-radius:50%;fill:white;box-shadow:0 2px 5px #16334b22}
+  .pk-row :focus-visible{outline:2px solid #193348;outline-offset:4px}
+  .pk-row :is(a,button):hover svg{filter:brightness(.9);box-shadow:0 3px 8px #16334b44}
+  .pk-share [role=status]:not(:empty){display:block;margin-top:10px;font-size:14px}
+  @media(max-width:420px){.pk-row{gap:4px}.article-main .pk-row :is(a,button){font-size:11px;min-width:44px;max-width:64px}}
+  @media print{.article-main .pk-share{display:none}}
+  `;
+  document.head.append(css);
+  const channels=[
+    ['WhatsApp','#0ba958','https://wa.me/?text=', '<path fill="none" stroke="white" stroke-width="1.8" d="M4 17a9.5 9.5 0 1 1 3.5 3.5L2.5 22z"/><path d="M8 6.8q-2.2 1.7-.5 4.7 2.4 4.2 7 5.5 3 .6 3.2-2.6l-3-1.5-1.5 1.6q-2.5-1.1-3.7-3.6l1.2-1.4-1.2-2.8z"/>'],
+    ['LinkedIn','#0a66c2','https://www.linkedin.com/sharing/share-offsite/?url=', '<circle cx="5" cy="5" r="2.2"/><path d="M3 9h4v12H3zm6 0h4v1.7C15 7.4 21 8 21 14v7h-4v-6.5c0-3.6-4-3.6-4 0V21H9z"/>'],
+    ['Facebook','#1877f2','https://www.facebook.com/sharer/sharer.php?u=', '<path d="M14 23V13h3.4l.6-4h-4V6.8Q14 5 16 5h2V1.4Q17 1 15 1q-5 0-5 5.5V9H7v4h3v10z"/>'],
+    [si?'පිටපත් කරන්න':'Copy link','#193348','', '<path fill="none" stroke="white" stroke-linecap="round" stroke-width="2.2" d="M9 15l6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/>']
+  ];
+  function sharing(end){
+    const box=document.createElement('aside');
+    box.className=end?'pk-share pk-share-end':'pk-share';
+    const label=si?'මෙම ලිපිය බෙදාගන්න':'Share this article';
+    box.setAttribute('aria-label',label);
+    const heading=document.createElement('strong');
+    heading.textContent=end?(si?'මෙම ලිපිය ඔබට ප්‍රයෝජනවත් වූවාද?':'Found this article helpful?'):label;
+    box.append(heading);
+    if(end){
+      const invite=document.createElement('span');
+      invite.className='pk-invite';
+      invite.textContent=si?'මෙම ලිපිය කියවීමෙන් ප්‍රයෝජනයක් ලැබිය හැකි අයෙකු සමඟ එය බෙදාගන්න.':'Share it with someone who may benefit from reading it.';
+      box.append(invite);
     }
-  });
-  tools.append(copy);
-  for(const [name,base] of [
-    ['WhatsApp','https://wa.me/?text='],
-    ['LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url=']
-  ]){
-    const share=document.createElement('button');
-    share.type='button';
-    share.textContent=name;
-    share.title=si?name+' හරහා බෙදාගන්න':'Share via '+name;
-    share.addEventListener('click',()=>window.open(base+encodeURIComponent(url),'_blank','noopener,noreferrer'));
-    tools.append(share);
+    const row=document.createElement('div'), status=document.createElement('span');
+    row.className='pk-row';
+    status.setAttribute('role','status');
+    for(const [name,color,base,icon] of channels){
+      const item=document.createElement(base?'a':'button');
+      item.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" style="background:'+color+'">'+icon+'</svg>';
+      item.append(name);
+      if(base){
+        item.href=base+encodeURIComponent(url);
+        item.target='_blank';
+        item.rel='noopener noreferrer';
+        item.title=si?name+' හරහා බෙදාගන්න':'Share via '+name;
+      }else{
+        item.type='button';
+        item.title=si?'සබැඳිය පිටපත් කරන්න':name;
+        item.addEventListener('click',async()=>{
+          try{
+            await navigator.clipboard.writeText(url);
+            status.textContent=si?'සබැඳිය පිටපත් කරන ලදී.':'Link copied.';
+          }catch{window.prompt(item.title,url);}
+        });
+      }
+      item.setAttribute('aria-label',item.title);
+      row.append(item);
+    }
+    box.append(row,status);
+    return box;
   }
-  tools.append(status);
+  const tools=sharing(false);
   article.before(tools);
+  const end=article.querySelector(':scope > :is(.author-note,.article-disclaimer,.article-back)') ||
+    [...article.children].find(el=>/^Disclaimer:/i.test(el.textContent.trim()));
+  article.insertBefore(sharing(true),end||null);
   // Only primary headings in the article body; leave nested callouts and finishing blocks untouched.
   const headings=[...article.querySelectorAll(':scope > h2')].filter(h=>h.textContent.trim());
   if(headings.length<3)return;
