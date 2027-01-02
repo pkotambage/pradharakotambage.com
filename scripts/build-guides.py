@@ -141,6 +141,12 @@ def build_outputs(root):
             remainder = remainder[search.end():]
         body = '<section class="v3-library-hero v3-dark"><div class="container">' + hero + '</div></section><div class="container">' + remainder
         outputs[route.strip('/') + '/index.html'] = render(root, 'guides-page.html.tpl', {
+            'COLLECTION_JSON': json.dumps({
+                '@context': 'https://schema.org', '@type': 'CollectionPage',
+                '@id': BASE + route + '#webpage', 'url': BASE + route,
+                'name': title, 'inLanguage': 'en',
+                'isPartOf': {'@id': BASE + '/#website'},
+            }, separators=(',', ':'), ensure_ascii=False).replace('<', r'\u003c'),
             'TITLE': escape(title), 'DESCRIPTION': escape(description, quote=True),
             'CANONICAL': BASE + route, 'BODY': body,
             'EXTRA_SCRIPTS': '<script src="/assets/js/article-search.js" defer></script>' if directory else '',
