@@ -432,8 +432,8 @@ document.querySelectorAll('.med-nav').forEach((nav) => {
   document.head.append(css);
   const channels=[
     ['WhatsApp','#0ba958','https://wa.me/?text=', '<path fill="none" stroke="white" stroke-width="1.8" d="M4 17a9.5 9.5 0 1 1 3.5 3.5L2.5 22z"/><path d="M8 6.8q-2.2 1.7-.5 4.7 2.4 4.2 7 5.5 3 .6 3.2-2.6l-3-1.5-1.5 1.6q-2.5-1.1-3.7-3.6l1.2-1.4-1.2-2.8z"/>'],
-    ['LinkedIn','#0a66c2','https://www.linkedin.com/sharing/share-offsite/?url=', '<circle cx="5" cy="5" r="2.2"/><path d="M3 9h4v12H3zm6 0h4v1.7C15 7.4 21 8 21 14v7h-4v-6.5c0-3.6-4-3.6-4 0V21H9z"/>'],
-    ['Facebook','#1877f2','https://www.facebook.com/sharer/sharer.php?u=', '<path d="M14 23V13h3.4l.6-4h-4V6.8Q14 5 16 5h2V1.4Q17 1 15 1q-5 0-5 5.5V9H7v4h3v10z"/>'],
+    ['LinkedIn','var(--social-linkedin, #0a66c2)','https://www.linkedin.com/sharing/share-offsite/?url=', '<path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 10h4v11H3zm7 0h4v1.5c.8-1.1 2-1.8 3.5-1.8 3.2 0 4.5 2 4.5 5.1V21h-4v-5.5c0-1.6-.5-2.4-1.8-2.4-1.4 0-2.2 1-2.2 2.4V21h-4z"/>'],
+    ['Facebook','var(--social-facebook, #0866c6)','https://www.facebook.com/sharer/sharer.php?u=', '<path d="M14 8.5V7c0-.7.5-1 1.2-1H17V3h-2.6C11.7 3 10 4.6 10 7.1v1.4H7V12h3v9h4v-9h2.7l.5-3.5H14Z"/>'],
     [si?'පිටපත් කරන්න':'Copy link','#193348','', '<path fill="none" stroke="white" stroke-linecap="round" stroke-width="2.2" d="M9 15l6-6m-5-2 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3"/>']
   ];
   function sharing(end){
