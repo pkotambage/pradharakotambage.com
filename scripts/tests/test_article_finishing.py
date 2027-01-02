@@ -44,6 +44,10 @@ class ArticleFinishingTests(unittest.TestCase):
 
     def test_main_js_no_longer_injects_article_content(self):
         text = (ROOT / "assets/js/main.js").read_text(encoding="utf-8")
+        # Sharing controls locate existing HTML to insert the share row before it.
+        # Allow only this read-only lookup. Keep checking all other uses below.
+        lookup = "article.querySelector(':scope > :is(.author-note,.article-disclaimer,.article-back)')"
+        text = text.replace(lookup, "article.querySelector('')", 1)
         forbidden = (
             "author-note",
             "article-disclaimer",
